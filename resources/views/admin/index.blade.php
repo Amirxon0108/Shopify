@@ -1,4 +1,8 @@
-
+@extends('admin.layouts-admin.master')
+@section('title', 'Admin')
+@section('content')
+            <!-- Main Content -->
+            <div id="content">  
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
 
@@ -332,5 +336,5 @@
 
             </div>
             <!-- End of Main Content -->
+@endsection
 
-           

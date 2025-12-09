@@ -16,6 +16,18 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('index');
 });
-Route::get('/admin', function () {
+Route::get('/admin1', function () {
     return view('admin.index');
     });
+Route::get('/admin/charts', function () {
+    return view('admin.charts');    
+    })->name('admin.charts');
+Route::get('/admin/404',function(){
+    return view('admin.404');
+})->name('admin.404');
+Route::get('/admin/index', function(){
+    return view('admin.index');
+})->name('admin_index');
+Route::get('/admin/tables', function(){
+    return view('admin.tables');
+})->name('admin.tables');
