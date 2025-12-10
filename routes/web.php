@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\ProductsController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -28,6 +28,10 @@ Route::get('/admin/404',function(){
 Route::get('/admin/index', function(){
     return view('admin.index');
 })->name('admin_index');
-Route::get('/admin/tables', function(){
-    return view('admin.tables');
-})->name('admin.tables');
+// Route::get('/admin/tables', function(){
+//     return view('admin.tables');
+// })->name('admin.tables');
+// create
+Route::get('/admin/products/create',[ProductsController::class,'create'])->name('admin.products.create');
+Route::post('/admin/products/store',[ProductsController::class,'store'])->name('admin.products.store');
+Route::get('/admin/tables', [ProductsController::class, 'index'])->name('admin.tables');
