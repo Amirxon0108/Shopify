@@ -14,9 +14,14 @@
                     <!-- DataTales Example -->
                     <div class="card shadow mb-3">
                         <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">DataTables Example</h6>
+                            <h6 class="m-2 font-weight-bold text-primary">DataTables Example</h6>
+                           
+                        <span><a style="margin-left:400px; "href="{{route('admin.products.create')}}">Yangi Product qo'shish</a></span>
                         </div>
                         <div class="card-body">
+                            @if(session('success'))
+                            <div class="alert alert-success">{{session('success')}} </div>
+                            @endif
                             <div class="table-responsive">
                                 <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                                   <table class="table table-bordered">
@@ -67,7 +72,13 @@
                     <td>{{ $product->created_at }}</td>
                     <td>{{ $product->updated_at }}</td>
                     <td>
-                       
+                        <a href="{{route('admin.products.edit', $product->id)}}">Edit</a>
+                        <a href="{{route('admin.products.show', $product->id)}}">Show</a>
+                       <form action="{{route('admin.products.destroy', $product->id)}}"   method="POST">
+                        @csrf
+                    @method('DELETE')
+                    <button type="submit">Delete</button>
+                    </form>
                     </td>
                 </tr>
             @endforeach
