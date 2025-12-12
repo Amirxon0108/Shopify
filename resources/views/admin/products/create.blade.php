@@ -37,13 +37,7 @@
                 {{-- Brand --}}
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Brand</label>
-                    <select name="brand" class="form-select" required>
-                        <option selected disabled>Select brand</option>
-                        <option value="Apple">Apple</option>
-                        <option value="Samsung">Samsung</option>
-                        <option value="Lenovo">Lenovo</option>
-                        <option value="HP">HP</option>
-                    </select>
+                    <input type="text" name="brand" value="Brand" class="form-control">
                 </div>
 
                 {{-- Category --}}
@@ -51,17 +45,19 @@
                     <label class="form-label">Category</label>
                     <select name="category" class="form-select" required>
                         <option selected disabled>Select category</option>
-                        <option value="Phone">Phone</option>
-                        <option value="Laptop">Laptop</option>
-                        <option value="Watch">Watch</option>
-                        <option value="TV">TV</option>
+                        <option value="Drink">Drink</option>
+                        <option value="Fruit">Fruit</option>
+                        <option value="Vegetable">Vegetable</option>
+                        <option value="Chak_chuk">Chak-chuk</option>
+                        <option value="Bread">Bread</option>
+                        <option value="Oil">Oil</option>
                     </select>
                 </div>
 
                 {{-- Popularity --}}
                 <div class="col-md-6 mb-3">
                     <label class="form-label">Popularity</label>
-                    <input type="number" name="popularity" class="form-control" placeholder="0-100 rating" min="0" max="100">
+                    <input type="number" name="popularity" class="form-control" placeholder="0-100 rating" min="0">
                 </div>
             </div>
 

@@ -4,9 +4,9 @@
 <div class="container mt-4">
     <h2 class="mb-4">Product Details</h2>
 
-    <div class="card p-3">
+    <div class="card p-6">
         <div class="row">
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <img src="{{ asset('storage/' . $product->image) }}" class="img-fluid rounded" alt="Product Image">
             </div>
             <div class="col-md-8">

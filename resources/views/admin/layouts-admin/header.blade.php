@@ -64,7 +64,7 @@
 
             <!-- Heading -->
             <div class="sidebar-heading">
-                Addons
+                Qo'shimchalar
             </div>
 
             <!-- Nav Item - Pages Collapse Menu -->
@@ -72,18 +72,18 @@
                 <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
                     aria-expanded="true" aria-controls="collapsePages">
                     <i class="fas fa-fw fa-folder"></i>
-                    <span>Pages</span>
+                    <span>Auth</span>
                 </a>
                 <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Login Screens:</h6>
-                        <a class="collapse-item" href="admin/login.blade.php">Login</a>
-                        <a class="collapse-item" href="admin/register.blade.php">Register</a>
-                        <a class="collapse-item" href="admin/forgot-password.blade.php">Forgot Password</a>
+                        <a class="collapse-item" href="{{route('admin.login')}}">Login</a>
+                        <a class="collapse-item" href="{{route('admin.register')}}">Register</a>
+                        <a class="collapse-item" href="{{route('admin.forgot-password')}}">Forgot Password</a>
                         <div class="collapse-divider"></div>
                         <h6 class="collapse-header">Other Pages:</h6>
                        
-                        <a class="collapse-item" href="admin/blank.blade.php">Blank Page</a>
+                        <a class="collapse-item" href="{{route('admin.blank')}}">Blank Page</a>
                     </div>
                 </div>
             </li>
@@ -99,9 +99,18 @@
             <li class="nav-item">
                 <a class="nav-link" href="{{ route('admin.products.index')  }}">
                     <i class="fas fa-fw fa-table"></i>
-                    <span>Tables</span></a>
+                    <span>Maxsulotlar</span></a>
             </li>
-
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.ads.index')  }}">
+                    <i class="fas fa-fw fa-tv"></i>
+                    <span>Reklama</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{{ route('admin.products.index')  }}">
+                    <i class="fas fa-fw fa-user"></i>
+                    <span>Users</span></a>
+            </li>
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
 
@@ -132,12 +141,12 @@
 
                     <!-- Topbar Search -->
                     <form
-                        class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                        class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search" method="get">
                         <div class="input-group">
                             <input type="text" class="form-control bg-light border-0 small" placeholder="Search for..."
-                                aria-label="Search" aria-describedby="basic-addon2">
+                                aria-label="Search" aria-describedby="basic-addon2" name="search" value="{{request('search')}}">
                             <div class="input-group-append">
-                                <button class="btn btn-primary" type="button">
+                                <button class="btn btn-primary" type="submit">
                                     <i class="fas fa-search fa-sm"></i>
                                 </button>
                             </div>

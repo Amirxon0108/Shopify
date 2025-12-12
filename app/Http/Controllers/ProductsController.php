@@ -72,8 +72,7 @@ class ProductsController extends Controller
             'popularity'  => $request->popularity,
         ]);
 
-        return redirect()->route('admin.products.index
-')->with('success', 'Data added successfully!');
+        return redirect()->route('admin.products.index')->with('success', 'Data added successfully!');
     }
 
     /**

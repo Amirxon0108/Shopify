@@ -1,5 +1,5 @@
 @extends('admin.layouts-admin.master')
-session('title','Blank Page')
+
 @section('content')
 
                 <!-- Begin Page Content -->
