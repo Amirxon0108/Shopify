@@ -283,8 +283,11 @@
         </div>
       </div>
     </header>
-    
-    <section class="py-3" style="background-image: url('images/background-pattern.jpg');background-repeat: no-repeat;background-size: cover;">
+    @if($ads->count()>0)
+    @foreach($ads as $ad)
+   <section class="py-3" style="background-image: url('images/background-pattern.jpg');background-repeat: no-repeat;background-size: cover;">
+      <div class="container-fluid">
+
       <div class="container-fluid">
         <div class="row">
           <div class="col-md-12">
@@ -299,13 +302,15 @@
                     <div class="swiper-slide">
                       <div class="row banner-content p-5">
                         <div class="content-wrapper col-md-7">
-                          <div class="categories my-3">100% natural</div>
-                          <h3 class="display-4">Fresh Smoothie & Summer Juice</h3>
-                          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Dignissim massa diam elementum.</p>
+                          <div class="categories my-3">{{$ad->discount}} natural</div>
+                          <h3 class="display-4">{{$ad->name}}</h3>
+                          <p>{{$ad->description}}</p>
                           <a href="#" class="btn btn-outline-dark btn-lg text-uppercase fs-6 rounded-1 px-4 py-3 mt-3">Shop Now</a>
                         </div>
                         <div class="img-wrapper col-md-5">
-                          <img src="images/product-thumb-1.png" class="img-fluid">
+                          <img src="{{ asset('uploads/ads/'.$ad->image) }}" class="img-fluid" >
+                          
+
                         </div>
                       </div>
                     </div>
@@ -375,7 +380,8 @@
         </div>
       </div>
     </section>
-
+@endforeach
+@endif
     <section class="py-5 overflow-hidden">
       <div class="container-fluid">
         <div class="row">

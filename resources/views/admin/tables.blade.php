@@ -62,7 +62,7 @@
                     <td>{{ $product->description }}</td>
                     <td>{{ $product->price }}</td>
                     <td>
-                        <img src="{{ asset('storage/' . $product->image) }}" alt="Image" width="50">
+                        <img src="{{ asset('uploads/products/' . $product->image) }}" alt="Image" width="50">
                     </td>
                     <td>{{ $product->brand }}</td>
                     <td>{{ $product->category }}</td>

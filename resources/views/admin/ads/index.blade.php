@@ -26,6 +26,7 @@
                         <tr>
                             <th>ID</th>
                             <th>Nomi</th>
+                            <th>position</th>
                             <th>Rasm</th>
                             <th>Tavsif</th>
                             <th>Chegirma</th>
@@ -38,10 +39,11 @@
                             <tr>
                                 <td>{{ $ad->id }}</td>
                                 <td>{{ $ad->name }}</td>
+                                <td>{{ $ad->position }}</td>
 
                                 <td>
                                     @if($ad->image)
-                                        <img src="{{ asset('storage/'.$ad->image) }}" width="70">
+                                        <img src="{{ asset('uploads/ads/'.$ad->image) }}" width="270" height="100">
                                     @else
                                         <span class="text-muted">Rasm yo‘q</span>
                                     @endif

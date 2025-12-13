@@ -3,12 +3,15 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductsController;
 use App\Models\Product;
 use App\Http\Controllers\AdsController;
+use App\Models\Ads;
 
 
 Route::get('/', function () {
-    $products = Product::paginate(12); // yoki paginate()
-    return view('index', compact('products'));
-})->name('products.list');
+    $products = Product::paginate(12); 
+    $ads = Ads::paginate(3);
+
+    return view('index', compact('products', 'ads'));
+})->name('HOME');
 
 // Admin panel
 Route::prefix('admin')->name('admin.')->group(function () {

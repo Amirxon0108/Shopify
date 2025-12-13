@@ -6,10 +6,10 @@
 
     <div class="card p-6">
         <div class="row">
-            <div class="col-md-3">
-                <img src="{{ asset('storage/' . $product->image) }}" class="img-fluid rounded" alt="Product Image">
+            <div class="col-md-4">
+                <img src="{{ asset('uploads/products/' . $product->image) }}" class="img-fluid rounded" alt="Product Image">
             </div>
-            <div class="col-md-8">
+            <div class="col-md-2">
                 <h4>{{ $product->name }}</h4>
 
                 <p><strong>Description:</strong> {{ $product->description }}</p>

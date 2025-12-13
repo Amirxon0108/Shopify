@@ -9,6 +9,6 @@ class Ads extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'name', 'description', 'image', 'discount'
+        'name','position', 'description', 'image', 'discount'
     ];
 }
