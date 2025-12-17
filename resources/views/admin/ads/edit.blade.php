@@ -46,7 +46,7 @@
         <div class="mb-3">
             <label class="form-label">Position Name</label>
             <input type="text"
-                   name="Position"
+                   name="position"
                    class="form-control"
                    value="{{ old('position', $ad->position) }}"
                    required>

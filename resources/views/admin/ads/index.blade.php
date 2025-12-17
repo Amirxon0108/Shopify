@@ -43,7 +43,7 @@
 
                                 <td>
                                     @if($ad->image)
-                                        <img src="{{ asset('uploads/ads/'.$ad->image) }}" width="270" height="100">
+                                        <img src="{{ asset('uploads/ads/'.$ad->image) }}"  width="50" height="70">
                                     @else
                                         <span class="text-muted">Rasm yo‘q</span>
                                     @endif

@@ -14,7 +14,7 @@
                         <div class="card-header py-3">
                             <h6 class="m-2 font-weight-bold text-primary">DataTables Example</h6>
                            
-                        <span><a style="margin-left:400px; "href="{{route('admin.products.create')}}">Yangi Product qo'shish</a></span>
+                        <span><a style="margin-left:400px; "href="{{route('admin.products.create')}}"  class="btn btn-primary">Yangi Product qo'shish</a></span>
                         </div>
                         <div class="card-body">
                             @if(session('success'))
@@ -70,12 +70,12 @@
                     <td>{{ $product->created_at }}</td>
                     <td>{{ $product->updated_at }}</td>
                     <td>
-                        <a href="{{route('admin.products.edit', $product->id)}}">Edit</a>
-                        <a href="{{route('admin.products.show', $product->id)}}">Show</a>
+                        <a href="{{route('admin.products.edit', $product->id)}}" class="btn btn-sm btn-info">Edit</a>
+                        <a href="{{route('admin.products.show', $product->id)}}" class="btn btn-sm btn-warning">Show</a>
                        <form action="{{route('admin.products.destroy', $product->id)}}"   method="POST">
                         @csrf
                     @method('DELETE')
-                    <button type="submit">Delete</button>
+                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                     </form>
                     </td>
                 </tr>

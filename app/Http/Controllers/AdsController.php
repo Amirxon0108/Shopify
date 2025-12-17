@@ -10,23 +10,23 @@ class AdsController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function home(){
-          $sliderAds = Ads::where('position', 'home_slider')->get();
+    // public function home(){
+    //       $sliderAds = Ads::where('position', 'home_slider')->get();
 
-    $block2Ad = Ads::where('position', 'home_block_2')->first();
+    // $block2Ad = Ads::where('position', 'home_block_2')->first();
 
-    $block3Ad = Ads::where('position', 'home_block_3')->first();
-    $block3Ad = Ads::where('position', 'home_block_4')->first();
-    $block3Ad = Ads::where('position', 'home_block_5')->first();
+    // $block3Ad = Ads::where('position', 'home_block_3')->first();
+    // $block3Ad = Ads::where('position', 'home_block_4')->first();
+    // $block3Ad = Ads::where('position', 'home_block_5')->first();
 
-    return view('home', compact(
-        'sliderAds',
-        'block2Ad',
-        'block3Ad',
-        'block4Ad',
-        'block5Ad'
-    ));
-    }
+    // return view('home', compact(
+    //     'sliderAds',
+    //     'block2Ad',
+    //     'block3Ad',
+    //     'block4Ad',
+    //     'block5Ad'
+    // ));
+    // }
 
     public function index()
     {
@@ -135,7 +135,9 @@ class AdsController extends Controller
      */
     public function destroy(Ads $ad)
     {
-
+        if($ad->image && file_exists(public_path('uploads/ads/'. $ad->image))){
+            unlink(public_path('uploads/ads/'.$ad->image));
+        }
         $ad->delete();
         return redirect()->route('admin.ads.index')->with('success', 'deleleted successfully');
     }

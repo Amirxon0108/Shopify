@@ -11,7 +11,7 @@ class ProductsController extends Controller
      * Display a listing of the resource.
      */
     public function index(Request $request)
-    {
+    {  
         $query = Product::query();
 
         if($request->has('search') && $request->search !== ''){
