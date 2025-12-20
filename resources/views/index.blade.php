@@ -78,49 +78,64 @@
       </div>
     </div>
 
-    <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasCart" aria-labelledby="My Cart">
-      <div class="offcanvas-header justify-content-center">
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-      </div>
-      <div class="offcanvas-body">
-        <div class="order-md-last">
-          <h4 class="d-flex justify-content-between align-items-center mb-3">
-            <span class="text-primary">Your cart</span>
-            <span class="badge bg-primary rounded-pill">3</span>
-          </h4>
-          <ul class="list-group mb-3">
-            <li class="list-group-item d-flex justify-content-between lh-sm">
-              <div>
-                <h6 class="my-0">Growers cider</h6>
-                <small class="text-body-secondary">Brief description</small>
-              </div>
-              <span class="text-body-secondary">$12</span>
+   <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasCart" aria-labelledby="My Cart">
+  <div class="offcanvas-header justify-content-center border-bottom">
+    <h5 class="offcanvas-title">Shopping Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="order-md-last">
+      <h4 class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-primary">Your cart</span>
+        <span class="badge bg-primary rounded-pill">{{ session('cart') ? count(session('cart')) : 0 }}</span>
+      </h4>
+      
+     <ul class="list-group mb-3">
+    @php $total = 0 @endphp
+    @if(session('cart') && count(session('cart')) > 0)
+        @foreach(session('cart') as $id => $details)
+            @php $total += $details['price'] * $details['quantity'] @endphp
+            <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                <div style="flex: 1;">
+                    <h6 class="my-0">{{ $details['name'] }}</h6>
+                    <small class="text-muted">Soni: {{ $details['quantity'] }}</small>
+                </div>
+                
+                <div class="text-end d-flex align-items-center gap-3">
+                    <span class="fw-bold">{{ number_format($details['price'] * $details['quantity'], 0, '.', ' ') }} Sum</span>
+                    
+                    <form action="{{ route('cart.remove', $id) }}" method="POST" class="m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-outline-danger border-0 p-0" title="O'chirish">
+                            <iconify-icon icon="line-md:close-circle" style="font-size: 24px; vertical-align: middle;"></iconify-icon>
+                            <span style="font-size: 12px; margin-left: -5px;">[del]</span>
+                        </button>
+                    </form>
+                </div>
             </li>
-            <li class="list-group-item d-flex justify-content-between lh-sm">
-              <div>
-                <h6 class="my-0">Fresh grapes</h6>
-                <small class="text-body-secondary">Brief description</small>
-              </div>
-              <span class="text-body-secondary">$8</span>
-            </li>
-            <li class="list-group-item d-flex justify-content-between lh-sm">
-              <div>
-                <h6 class="my-0">Heinz tomato ketchup</h6>
-                <small class="text-body-secondary">Brief description</small>
-              </div>
-              <span class="text-body-secondary">$5</span>
-            </li>
-            <li class="list-group-item d-flex justify-content-between">
-              <span>Total (USD)</span>
-              <strong>$20</strong>
-            </li>
-          </ul>
-  
-          <button class="w-100 btn btn-primary btn-lg" type="submit">Continue to checkout</button>
-        </div>
-      </div>
+        @endforeach
+    @else
+        <li class="list-group-item text-center py-4">
+            <p class="text-muted mb-0">Savat hozircha bo'sh</p>
+        </li>
+    @endif
+
+    <li class="list-group-item d-flex justify-content-between bg-light">
+        <span>Jami summa:</span>
+        <strong class="text-primary">{{ number_format($total, 0, '.', ' ') }} Sum</strong>
+    </li>
+</ul> 
+
+      <button class="w-100 btn btn-primary btn-lg" type="submit">Continue to checkout</button>
     </div>
-    
+  </div>
+</div>
+@if(session('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ session('success') }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+@endif
     <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasSearch" aria-labelledby="Search">
       <div class="offcanvas-header justify-content-center">
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
@@ -202,9 +217,21 @@
 
             <div class="cart text-end d-none d-lg-block dropdown">
               <button class="border-0 bg-transparent d-flex flex-column gap-2 lh-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart" aria-controls="offcanvasCart">
-                <span class="fs-6 text-muted dropdown-toggle">Your Cart</span>
-                <span class="cart-total fs-5 fw-bold">$1290.00</span>
-              </button>
+    <span class="fs-6 text-muted dropdown-toggle">Your Cart</span>
+    
+    @php 
+        $total = 0;
+        if(session('cart')) {
+            foreach(session('cart') as $details) {
+                $total += $details['price'] * $details['quantity'];
+            }
+        }
+    @endphp
+
+    <span class="cart-total fs-5 fw-bold">
+        {{ number_format($total, 0, '.', ' ') }} Sum
+    </span>
+</button>
             </div>
           </div>
 
@@ -437,44 +464,53 @@
     <section class="py-5 overflow-hidden">
       <div class="container-fluid">
         <div class="row">
-          <div class="col-md-12">
+  <div class="col-md-12">
 
-            <div class="section-header d-flex flex-wrap flex-wrap justify-content-between mb-5">
-              
-              <h2 class="section-title">Newly Arrived Brands</h2>
+    <div class="section-header d-flex justify-content-between align-items-center mb-5">
+      
+      <h2 class="section-title mb-0">Newly Arrived Brands</h2>
 
-              <div class="d-flex align-items-center">
-                <a href="#" class="btn-link text-decoration-none">View All Categories →</a>
-                <div class="swiper-buttons">
-                  <button class="swiper-prev brand-carousel-prev btn btn-yellow">❮</button>
+      <div class="d-flex align-items-center">
+          <a href="#" class="btn-link text-decoration-none me-3">View All Categories →</a>
+
+          <!-- Tugmalar swiper-container ichida -->
+          <div class="swiper-buttons ">
+                <button class="swiper-prev brand-carousel-prev btn btn-yellow">❮</button>
                   <button class="swiper-next brand-carousel-next btn btn-yellow">❯</button>
-                </div>  
-              </div>
-            </div>
-            
           </div>
-        </div>
+      </div>
+
+    </div>
+    
+  </div>
+</div>
+
         <div class="row">
           <div class="col-md-12">
 
             <div class="brand-carousel swiper">
               <div class="swiper-wrapper">
-                
+                @foreach($products->reverse() as $p)
                 <div class="swiper-slide">
+                  
                   <div class="card mb-3 p-3 rounded-4 shadow border-0">
                     <div class="row g-0">
                       <div class="col-md-4">
-                        <img src="images/product-thumb-11.jpg" class="img-fluid rounded" alt="Card title">
+                        <img src="{{asset('uploads/products/'. $p->image)}}" class="img-fluid rounded" alt="Card title" style="width:100%; height:115px; object-fit:cover;">
+
                       </div>
                       <div class="col-md-8">
                         <div class="card-body py-0">
-                          <p class="text-muted mb-0">Amber Jar</p>
-                          <h5 class="card-title">Honey best nectar you wish to get</h5>
+                          <p class="text-muted mb-0">{{Str::limit($p->name, 15)}}</p>
+                          <h5 class="card-title">{{ Str::limit($p->description, 50) }}</h5>
                         </div>
                       </div>
                     </div>
+                    
                   </div>
-                </div>
+                  
+                </div>@endforeach
+                
                 <div class="swiper-slide">
                   <div class="card mb-3 p-3 rounded-4 shadow border-0">
                     <div class="row g-0">
@@ -581,7 +617,7 @@
                 <div class="tab-pane fade show active" id="nav-all" role="tabpanel" aria-labelledby="nav-all-tab">
 
                   <div class="product-grid row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-5">
-                  @foreach ($products as $p)
+                  @foreach ($products->reverse() as $p)
                     <div class="col">
                       <div class="product-item">
                         <span class="badge bg-success position-absolute m-3">-{{$p->popularity}}%</span>
@@ -589,7 +625,8 @@
                         <figure>
                           <a href="index.html" title="{{$p->name}}">
                              @if($p->image)
-                <img src="{{ asset('uploads/products/'.$p->image) }}" class="tab-image">
+                <img src="{{asset('uploads/products/'. $p->image)}}" class="img-fluid rounded" alt="Card title" style="width:100%; height:215px; object-fit:cover;">
+
                 @endif
                           </a>
                         </figure>
@@ -610,7 +647,10 @@
                                   </button>
                               </span>
                           </div>
-                          <a href="#" class="nav-link">Add to Cart <iconify-icon icon="uil:shopping-cart"></a>
+                          <form class="nav-link" action="{{route('cart.add', $p->id)}}" method="POST">
+                          @csrf
+                          <button type="submit" class="btn btn-primary btn-sm rounded-pill">
+                          Add to Cart <ic1onify-icon icon="uil:shopping-cart"></button></form>
                         </div>
                       </div>
                     </div>
@@ -1108,64 +1148,50 @@
 
             <div class="products-carousel swiper">
               <div class="swiper-wrapper">
+             @foreach($best_sellers as $p)
+<div class="product-item swiper-slide">
+    <span class="badge bg-success position-absolute m-3">-15%</span>
+    <a href="#" class="btn-wishlist">
+        <svg width="24" height="24"><use xlink:href="#heart"></use></svg>
+    </a>
+    <figure>
+         <a href="index.html" title="Product Title">
+            <img src="{{ asset('uploads/products/'. $p->image) }}" class="tab-image">
+        </a>
+    </figure>
+    <h3>{{ $p->name }}</h3>
+    <span class="qty">{{ Str::limit($p->description, 30) }}</span>
+    <span class="rating">
+        <svg width="24" height="24" class="text-primary"><use xlink:href="#star-solid"></use></svg> 4.5
+    </span>
+    <span class="price d-block mb-2">{{ number_format($p->price, 0, '.', ' ') }} Sum</span>
+
+    <div class="d-flex align-items-center justify-content-between">
+        <div class="input-group product-qty" style="width: 100px;">
+            <span class="input-group-btn">
+                <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
+                    <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
+                </button>
+            </span>
+            <input type="text" name="quantity" class="form-control input-number text-center" value="1">
+            <span class="input-group-btn">
+                <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
+                    <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
+                </button>
+            </span>
+        </div>
+
+        <form action="{{ route('cart.add', $p->id) }}" method="POST" class="m-0">
+            @csrf
+            <button type="submit" class="btn btn-primary btn-sm rounded-pill d-flex align-items-center gap-1">
+                Add to cart <iconify-icon icon="uil:shopping-cart"></iconify-icon>
+            </button>
+        </form>
+    </div>
+</div>
+@endforeach
+
                 
-                <div class="product-item swiper-slide">
-                  <span class="badge bg-success position-absolute m-3">-15%</span>
-                  <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
-                  <figure>
-                    <a href="index.html" title="Product Title">
-                      <img src="images/thumb-tomatoes.png"  class="tab-image">
-                    </a>
-                  </figure>
-                  <h3>Sunstar Fresh Melon Juice</h3>
-                  <span class="qty">1 Unit</span><span class="rating"><svg width="24" height="24" class="text-primary"><use xlink:href="#star-solid"></use></svg> 4.5</span>
-                  <span class="price">$18.00</span>
-                  <div class="d-flex align-items-center justify-content-between">
-                    <div class="input-group product-qty">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
-                              <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
-                            </button>
-                        </span>
-                        <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
-                                <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
-                            </button>
-                        </span>
-                    </div>
-                    <a href="#" class="nav-link">Add to Cart <iconify-icon icon="uil:shopping-cart"></a>
-                  </div>
-                </div>
-
-                <div class="product-item swiper-slide">
-                  <span class="badge bg-success position-absolute m-3">-15%</span>
-                  <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
-                  <figure>
-                    <a href="index.html" title="Product Title">
-                      <img src="images/thumb-tomatoketchup.png"  class="tab-image">
-                    </a>
-                  </figure>
-                  <h3>Sunstar Fresh Melon Juice</h3>
-                  <span class="qty">1 Unit</span><span class="rating"><svg width="24" height="24" class="text-primary"><use xlink:href="#star-solid"></use></svg> 4.5</span>
-                  <span class="price">$18.00</span>
-                  <div class="d-flex align-items-center justify-content-between">
-                    <div class="input-group product-qty">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
-                              <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
-                            </button>
-                        </span>
-                        <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
-                                <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
-                            </button>
-                        </span>
-                    </div>
-                    <a href="#" class="nav-link">Add to Cart <iconify-icon icon="uil:shopping-cart"></a>
-                  </div>
-                </div>
 
                 <div class="product-item swiper-slide">
                   <span class="badge bg-success position-absolute m-3">-15%</span>
@@ -1195,146 +1221,7 @@
                     <a href="#" class="nav-link">Add to Cart <iconify-icon icon="uil:shopping-cart"></a>
                   </div>
                 </div>
-
-                <div class="product-item swiper-slide">
-                  <span class="badge bg-success position-absolute m-3">-15%</span>
-                  <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
-                  <figure>
-                    <a href="index.html" title="Product Title">
-                      <img src="images/thumb-bananas.png"  class="tab-image">
-                    </a>
-                  </figure>
-                  <h3>Sunstar Fresh Melon Juice</h3>
-                  <span class="qty">1 Unit</span><span class="rating"><svg width="24" height="24" class="text-primary"><use xlink:href="#star-solid"></use></svg> 4.5</span>
-                  <span class="price">$18.00</span>
-                  <div class="d-flex align-items-center justify-content-between">
-                    <div class="input-group product-qty">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
-                              <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
-                            </button>
-                        </span>
-                        <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
-                                <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
-                            </button>
-                        </span>
-                    </div>
-                    <a href="#" class="nav-link">Add to Cart <iconify-icon icon="uil:shopping-cart"></a>
-                  </div>
-                </div>
-                <div class="product-item swiper-slide">
-                  <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
-                  <figure>
-                    <a href="index.html" title="Product Title">
-                      <img src="images/thumb-tomatoes.png"  class="tab-image">
-                    </a>
-                  </figure>
-                  <h3>Sunstar Fresh Melon Juice</h3>
-                  <span class="qty">1 Unit</span><span class="rating"><svg width="24" height="24" class="text-primary"><use xlink:href="#star-solid"></use></svg> 4.5</span>
-                  <span class="price">$18.00</span>
-                  <div class="d-flex align-items-center justify-content-between">
-                    <div class="input-group product-qty">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
-                              <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
-                            </button>
-                        </span>
-                        <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
-                                <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
-                            </button>
-                        </span>
-                    </div>
-                    <a href="#" class="nav-link">Add to Cart <iconify-icon icon="uil:shopping-cart"></a>
-                  </div>
-                </div>
-
-                <div class="product-item swiper-slide">
-                  <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
-                  <figure>
-                    <a href="index.html" title="Product Title">
-                      <img src="images/thumb-tomatoketchup.png"  class="tab-image">
-                    </a>
-                  </figure>
-                  <h3>Sunstar Fresh Melon Juice</h3>
-                  <span class="qty">1 Unit</span><span class="rating"><svg width="24" height="24" class="text-primary"><use xlink:href="#star-solid"></use></svg> 4.5</span>
-                  <span class="price">$18.00</span>
-                  <div class="d-flex align-items-center justify-content-between">
-                    <div class="input-group product-qty">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
-                              <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
-                            </button>
-                        </span>
-                        <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
-                                <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
-                            </button>
-                        </span>
-                    </div>
-                    <a href="#" class="nav-link">Add to Cart <iconify-icon icon="uil:shopping-cart"></a>
-                  </div>
-                </div>
-
-                <div class="product-item swiper-slide">
-                  <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
-                  <figure>
-                    <a href="index.html" title="Product Title">
-                      <img src="images/thumb-bananas.png"  class="tab-image">
-                    </a>
-                  </figure>
-                  <h3>Sunstar Fresh Melon Juice</h3>
-                  <span class="qty">1 Unit</span><span class="rating"><svg width="24" height="24" class="text-primary"><use xlink:href="#star-solid"></use></svg> 4.5</span>
-                  <span class="price">$18.00</span>
-                  <div class="d-flex align-items-center justify-content-between">
-                    <div class="input-group product-qty">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
-                              <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
-                            </button>
-                        </span>
-                        <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
-                                <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
-                            </button>
-                        </span>
-                    </div>
-                    <a href="#" class="nav-link">Add to Cart <iconify-icon icon="uil:shopping-cart"></a>
-                  </div>
-                </div>
-
-                <div class="product-item swiper-slide">
-                  <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
-                  <figure>
-                    <a href="index.html" title="Product Title">
-                      <img src="images/thumb-bananas.png"  class="tab-image">
-                    </a>
-                  </figure>
-                  <h3>Sunstar Fresh Melon Juice</h3>
-                  <span class="qty">1 Unit</span><span class="rating"><svg width="24" height="24" class="text-primary"><use xlink:href="#star-solid"></use></svg> 4.5</span>
-                  <span class="price">$18.00</span>
-                  <div class="d-flex align-items-center justify-content-between">
-                    <div class="input-group product-qty">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
-                              <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
-                            </button>
-                        </span>
-                        <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
-                                <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
-                            </button>
-                        </span>
-                    </div>
-                    <a href="#" class="nav-link">Add to Cart <iconify-icon icon="uil:shopping-cart"></a>
-                  </div>
-                </div>
+                
                 
               </div>
             </div>
@@ -1931,7 +1818,8 @@
                   <h3 class="post-title">
                     <a href="#" class="text-decoration-none">Top 10 casual look ideas to dress up your kids</a>
                   </h3>
-                  <p>Lorem ipsum dolor sit amet, consectetur adipi elit. Aliquet eleifend viverra enim tincidunt donec quam. A in arcu, hendrerit neque dolor morbi...</p>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipi elit. Aliquet eleifend viverra 
+                    enim tincidunt donec quam. A in arcu, hendrerit neque dolor morbi... <a class="btn btn-sm btn-primary" href="https://textopia.42web.io/sory/single-blog.php?id=37">Davomini oqing</a>  </p>
                 </div>
               </div>
             </article>

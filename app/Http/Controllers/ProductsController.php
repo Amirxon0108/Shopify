@@ -11,27 +11,30 @@ class ProductsController extends Controller
      * Display a listing of the resource.
      */
     public function index(Request $request)
-    {  
-        $query = Product::query();
+{  
+    // Best sellers mahsulotlarni olish
+    $best_sellers = Product::inRandomOrder()->take(10)->get();
+    
+    $query = Product::query();
 
-        if($request->has('search') && $request->search !== ''){
-            $search = $request->search;
-              $query->where(function($q) use ($search){
+    if($request->has('search') && $request->search !== ''){
+        $search = $request->search;
+        $query->where(function($q) use ($search){
             $q->orWhere('name', 'like', "%$search%")
-            ->orWhere('id', 'like', "%$search%")
-            ->orWhere('price', 'like', "%$search%")
-            ->orWhere('brand', 'like' , "%$search%")
-            ->orWhere('category', 'like' , "%$search%")
-            ->orWhere('popularity', 'like', "%$search%" )
-            ->orWhere('description', 'like' , "%$search%");
+              ->orWhere('id', 'like', "%$search%")
+              ->orWhere('price', 'like', "%$search%")
+              ->orWhere('brand', 'like' , "%$search%")
+              ->orWhere('category', 'like' , "%$search%")
+              ->orWhere('popularity', 'like', "%$search%" )
+              ->orWhere('description', 'like' , "%$search%");
+        });
+    }
 
-              });
-            }
+    $products = $query->paginate(5)->withQueryString();
 
-        $products = $query->paginate(5)->withQueryString();
-
-        return view('admin.tables', compact('products'));
-            }
+    // compact ichiga $best_sellers ni qo'shish shart!
+    return view('admin.tables', compact('products', 'best_sellers'));
+}
 
     /**
      * Show the form for creating a new resource.
@@ -80,7 +83,8 @@ class ProductsController extends Controller
      */
     public function show(Product $product)
     {
-        
+        $product = Product::findOrFail($id);
+        $product->increament('popularity');
         return view('admin.products.show', compact('product'));
     }
 

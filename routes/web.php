@@ -5,30 +5,21 @@ use App\Http\Controllers\ProductsController;
 use App\Models\Product;
 use App\Http\Controllers\AdsController;
 use App\Models\Ads;
-
+use App\Http\Controllers\CartController;
 
 Route::get('/', function () {
+    
+    $best_sellers = Product::inRandomOrder()->take(10)->get();
     $products = Product::paginate(12); 
     $ads = Ads::paginate(3);
 
-    return view('index', compact('products', 'ads'));
+    return view('index', compact('products', 'ads', 'best_sellers'));
 })->name('HOME');
 
 // Admin panel
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', function() { return view('admin.index'); })->name('index');
-    Route::get('/charts', function() { return view('admin.charts'); })->name('charts');
-    Route::get('/404', function() { return view('admin.404'); })->name('404');
-    Route::get('/login', function() {return view('admin.login');})->name('login');
-    Route::get('/blank', function() {return view('admin.blank');})->name('blank');
-    Route::get('/register', function() { return view('admin.register');})->name('register');
-    Route::get('/forgot-password', function() { return view('admin.forgot-password');})->name('forgot-password');
-    // Route::get('/ads' , function(){ return view('admin.ads');})->name('Reklama')';
-    // Route::get('/ads', function() { return view('admin.ads.index');})->name('index');
-    // Products CRUD
-    Route::resource('products', ProductsController::class);
-    Route::resource('ads', AdsController::class);
-});
+// Route::prefix('admin')->name('admin.')->group(function () {
+ 
+// });
 
 /*
 |--------------------------------------------------------------------------
@@ -43,9 +34,22 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
 
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::prefix("dashboard")->name('admin.')->middleware('auth')->group(function(){
+   Route::get('/', function() { return view('admin.index'); })->name('index');
+    Route::get('/charts', function() { return view('admin.charts'); })->name('charts');
+    Route::get('/404', function() { return view('admin.404'); })->name('404');
+    Route::get('/login', function() {return view('admin.login');})->name('login');
+    Route::get('/blank', function() {return view('admin.blank');})->name('blank');
+    Route::get('/register', function() { return view('admin.register');})->name('register');
+    Route::get('/forgot-password', function() { return view('admin.forgot-password');})->name('forgot-password');
+    // Route::get('/ads' , function(){ return view('admin.ads');})->name('Reklama')';
+    // Route::get('/ads', function() { return view('admin.ads.index');})->name('index');
+    // Products CRUD
+    Route::resource('products', ProductsController::class);
+    Route::resource('ads', AdsController::class);
+});
+
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -54,3 +58,7 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::post('/add-to-cart/{id}',[CartController::class, 'addToCart'])->name('cart.add');
+Route::post('/remove-from-cart/{id}', [CartController::class, 'removeFromCart'])->name('cart.remove');
+
