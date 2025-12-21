@@ -8,12 +8,13 @@ use App\Models\Ads;
 use App\Http\Controllers\CartController;
 
 Route::get('/', function () {
-    
-    $best_sellers = Product::inRandomOrder()->take(10)->get();
-    $products = Product::paginate(12); 
+    $most_popullar=Product::orderBy('popularity','desc')->take(12)->get();
+    $best_sellers = Product::inRandomOrder()->take(12)->get();
+    $n_product = Product::InRandomOrder()->take(6)->get();
+    $products = Product::paginate(30); 
     $ads = Ads::paginate(3);
 
-    return view('index', compact('products', 'ads', 'best_sellers'));
+    return view('index', compact('products', 'ads', 'best_sellers','most_popullar','n_product'));
 })->name('HOME');
 
 // Admin panel

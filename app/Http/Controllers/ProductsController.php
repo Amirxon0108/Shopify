@@ -12,6 +12,8 @@ class ProductsController extends Controller
      */
     public function index(Request $request)
 {  
+    $n_product=Product::inRandomOrder()->take(6)->get();
+    $most_popullar=Product::orderBy('category','desc')->take(6)->get();
     // Best sellers mahsulotlarni olish
     $best_sellers = Product::inRandomOrder()->take(10)->get();
     
@@ -33,7 +35,7 @@ class ProductsController extends Controller
     $products = $query->paginate(5)->withQueryString();
 
     // compact ichiga $best_sellers ni qo'shish shart!
-    return view('admin.tables', compact('products', 'best_sellers'));
+    return view('admin.tables', compact('products', 'best_sellers','most_popullar', 'n_product'));
 }
 
     /**
