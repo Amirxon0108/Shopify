@@ -30,6 +30,8 @@ class AdsController extends Controller
 
     public function index()
     {
+        // 2 ta reklama 
+        $r_ad=Ads::where('position','reklama')->latest()->take(2)->get();
         $query = Ads::query();
         $ads = $query->paginate(6)->withQueryString();
         return view('admin.ads.index', compact('ads')); 

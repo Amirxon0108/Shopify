@@ -12,6 +12,7 @@ class ProductsController extends Controller
      */
     public function index(Request $request)
 {  
+      
     $n_product=Product::inRandomOrder()->take(6)->get();
     $most_popullar=Product::orderBy('category','desc')->take(6)->get();
     // Best sellers mahsulotlarni olish

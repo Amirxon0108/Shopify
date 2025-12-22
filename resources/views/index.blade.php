@@ -836,34 +836,23 @@
 
     <section class="py-5">
       <div class="container-fluid">
-        <div class="row">
-          
+            
+        <div class="row">@foreach($r_ad as $r)
+      
           <div class="col-md-6">
             <div class="banner-ad bg-danger mb-3" style="background: url('images/ad-image-3.png');background-repeat: no-repeat;background-position: right bottom;">
               <div class="banner-content p-5">
 
-                <div class="categories text-primary fs-3 fw-bold">Upto 25% Off</div>
-                <h3 class="banner-title">Luxa Dark Chocolate</h3>
-                <p>Very tasty & creamy vanilla flavour creamy muffins.</p>
+                <div class="categories text-primary fs-3 fw-bold">Upto {{$r->discount}} Off</div>
+                <h3 class="banner-title">{{$r->name}}</h3>
+                <p>{{$r->description}}</p>
                 <a href="#" class="btn btn-dark text-uppercase">Show Now</a>
 
               </div>
-            
-            </div>
+           
+            </div> 
           </div>
-          <div class="col-md-6">
-            <div class="banner-ad bg-info" style="background: url('images/ad-image-4.png');background-repeat: no-repeat;background-position: right bottom;">
-              <div class="banner-content p-5">
-
-                <div class="categories text-primary fs-3 fw-bold">Upto 25% Off</div>
-                <h3 class="banner-title">Creamy Muffins</h3>
-                <p>Very tasty & creamy vanilla flavour creamy muffins.</p>
-                <a href="#" class="btn btn-dark text-uppercase">Show Now</a>
-
-              </div>
-            
-            </div>
-          </div>
+          @endforeach
              
         </div>
       </div>
@@ -964,42 +953,7 @@
         </div>
     </div>
 </div>
-@endforeach
-                
-
-
-
-
-                <div class="product-item swiper-slide">
-                  <span class="badge bg-success position-absolute m-3">-15%</span>
-                  <a href="#" class="btn-wishlist"><svg width="24" height="24"><use xlink:href="#heart"></use></svg></a>
-                  <figure>
-                    <a href="index.html" title="Product Title">
-                      <img src="images/thumb-bananas.png"  class="tab-image">
-                    </a>
-                  </figure>
-                  <h3>Sunstar Fresh Melon Juice</h3>
-                  <span class="qty">1 Unit</span><span class="rating"><svg width="24" height="24" class="text-primary"><use xlink:href="#star-solid"></use></svg> 4.5</span>
-                  <span class="price">$18.00</span>
-                  <div class="d-flex align-items-center justify-content-between">
-                    <div class="input-group product-qty">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-left-minus btn btn-danger btn-number" data-type="minus">
-                              <svg width="16" height="16"><use xlink:href="#minus"></use></svg>
-                            </button>
-                        </span>
-                        <input type="text" id="quantity" name="quantity" class="form-control input-number" value="1">
-                        <span class="input-group-btn">
-                            <button type="button" class="quantity-right-plus btn btn-success btn-number" data-type="plus">
-                                <svg width="16" height="16"><use xlink:href="#plus"></use></svg>
-                            </button>
-                        </span>
-                    </div>
-                    <a href="#" class="nav-link">Add to Cart <iconify-icon icon="uil:shopping-cart"></a>
-                  </div>
-                </div>
-                
-                
+@endforeach              
               </div>
             </div>
             <!-- / products-carousel -->
@@ -1008,22 +962,6 @@
         </div>
       </div>
     </section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
     <section class="py-5">
       <div class="container-fluid">
 
@@ -1066,18 +1004,6 @@
         
       </div>
     </section>
-
-
-
-
-
-
-
-
-
-
-
-
     <section class="py-5 overflow-hidden">
       <div class="container-fluid">
         <div class="row">
@@ -1239,7 +1165,7 @@
           <div class="section-header d-flex align-items-center justify-content-between my-5">
             <h2 class="section-title">Our Recent Blog</h2>
             <div class="btn-wrap align-right">
-              <a href="#" class="d-flex align-items-center nav-link">Read All Articles <svg width="24" height="24"><use xlink:href="#arrow-right"></use></svg></a>
+              <a href="https://textopia.42web.io/sory/category.php" class="d-flex align-items-center nav-link">Read All Articles <svg width="24" height="24"><use xlink:href="#arrow-right"></use></svg></a>
             </div>
           </div>
         </div>
@@ -1247,21 +1173,20 @@
           <div class="col-md-4">
             <article class="post-item card border-0 shadow-sm p-3">
               <div class="image-holder zoom-effect">
-                <a href="#">
-                  <img src="images/post-thumb-1.jpg" alt="post" class="card-img-top">
+                <a href="https://textopia.42web.io/sory/single-blog.php?id=33">
+                  <img src="images/blog1.jpg" alt="post" class="card-img-top">
                 </a>
               </div>
               <div class="card-body">
                 <div class="post-meta d-flex text-uppercase gap-3 my-2 align-items-center">
-                  <div class="meta-date"><svg width="16" height="16"><use xlink:href="#calendar"></use></svg>22 Aug 2021</div>
-                  <div class="meta-categories"><svg width="16" height="16"><use xlink:href="#category"></use></svg>tips & tricks</div>
+                  <div class="meta-date"><svg width="16" height="16"><use xlink:href="#calendar"></use></svg>5 Nov , 2025</div>
+                  <div class="meta-categories"><svg width="16" height="16"><use xlink:href="#category"></use></svg>Technalogy</div>
                 </div>
                 <div class="post-header">
                   <h3 class="post-title">
-                    <a href="#" class="text-decoration-none">Top 10 casual look ideas to dress up your kids</a>
+                    <a href="https://textopia.42web.io/sory/single-blog.php?id=33" class="text-decoration-none">Birinchi shaxsiy odamsimon robot NEO sotuvga chiqdi</a>
                   </h3>
-                  <p>Lorem ipsum dolor sit amet, consectetur adipi elit. Aliquet eleifend viverra 
-                    enim tincidunt donec quam. A in arcu, hendrerit neque dolor morbi... <a class="btn btn-sm btn-primary" href="https://textopia.42web.io/sory/single-blog.php?id=37">Davomini oqing</a>  </p>
+                  <p>NEO oddiy maishiy vazifalarni bajarishga qodir - narsalarni ko‘chirish, eshiklarni ochish, tozalash, narsalarni joylashtirish va ovoz hamda o‘rnatilgan sun’iy intellekt  <a class="btn btn-sm btn-primary" href="https://textopia.42web.io/sory/single-blog.php?id=37">Davomini oqing</a>  </p>
                 </div>
               </div>
             </article>
@@ -1269,20 +1194,20 @@
           <div class="col-md-4">
             <article class="post-item card border-0 shadow-sm p-3">
               <div class="image-holder zoom-effect">
-                <a href="#">
-                  <img src="images/post-thumb-2.jpg" alt="post" class="card-img-top">
+                <a href="https://textopia.42web.io/sory/single-blog.php?id=31"">
+                  <img src="images/blog2.jpg" alt="post" class="card-img-top">
                 </a>
               </div>
               <div class="card-body">
                 <div class="post-meta d-flex text-uppercase gap-3 my-2 align-items-center">
-                  <div class="meta-date"><svg width="16" height="16"><use xlink:href="#calendar"></use></svg>25 Aug 2021</div>
-                  <div class="meta-categories"><svg width="16" height="16"><use xlink:href="#category"></use></svg>trending</div>
+                  <div class="meta-date"><svg width="16" height="16"><use xlink:href="#calendar"></use></svg>5 Nov , 2025</div>
+                  <div class="meta-categories"><svg width="16" height="16"><use xlink:href="#category"></use></svg>Lifestyle</div>
                 </div>
                 <div class="post-header">
                   <h3 class="post-title">
-                    <a href="#" class="text-decoration-none">Latest trends of wearing street wears supremely</a>
+                    <a href="https://textopia.42web.io/sory/single-blog.php?id=31"" class="text-decoration-none">Uy xonalarini bezatishda qaysi ranglarni tanlagan ma’qul?</a>
                   </h3>
-                  <p>Lorem ipsum dolor sit amet, consectetur adipi elit. Aliquet eleifend viverra enim tincidunt donec quam. A in arcu, hendrerit neque dolor morbi...</p>
+                  <p>Uy xonalarini ta’mirlash yoki bezatishda to‘g‘ri rang tanlash – xonadonning ko‘rinishi va undagi muhitni belgilovchi muhim omillardan biridir. Har bir xona funksiyasiga <a class="btn btn-sm btn-primary" href="https://textopia.42web.io/sory/single-blog.php?id=31">Davomini oqing</a>  </p>
                 </div>
               </div>
             </article>
@@ -1290,20 +1215,20 @@
           <div class="col-md-4">
             <article class="post-item card border-0 shadow-sm p-3">
               <div class="image-holder zoom-effect">
-                <a href="#">
-                  <img src="images/post-thumb-3.jpg" alt="post" class="card-img-top">
+                <a href="https://textopia.42web.io/sory/single-blog.php?id=35">
+                  <img src="images/blog3.jpg" alt="post" class="card-img-top">
                 </a>
               </div>
               <div class="card-body">
                 <div class="post-meta d-flex text-uppercase gap-3 my-2 align-items-center">
-                  <div class="meta-date"><svg width="16" height="16"><use xlink:href="#calendar"></use></svg>28 Aug 2021</div>
-                  <div class="meta-categories"><svg width="16" height="16"><use xlink:href="#category"></use></svg>inspiration</div>
+                  <div class="meta-date"><svg width="16" height="16"><use xlink:href="#calendar"></use></svg>10 Nov , 2025</div>
+                  <div class="meta-categories"><svg width="16" height="16"><use xlink:href="#category"></use></svg>Technalogy</div>
                 </div>
                 <div class="post-header">
                   <h3 class="post-title">
-                    <a href="#" class="text-decoration-none">10 Different Types of comfortable clothes ideas for women</a>
+                    <a href="https://textopia.42web.io/sory/single-blog.php?id=35" class="text-decoration-none">Sun’iy intellekt xavfi - odamlarning ishsiz qolish ehtimoli qanchalik yuqori?</a>
                   </h3>
-                  <p>Lorem ipsum dolor sit amet, consectetur adipi elit. Aliquet eleifend viverra enim tincidunt donec quam. A in arcu, hendrerit neque dolor morbi...</p>
+                  <p>Sun’iy intellekt inson qilishi mumkin bo‘lgan ko‘p vazifalarni bajara olyapti va bu odamlarning ish o‘rinlarini yo‘qotishlariga ham sabab bo‘lishi mumkin... <a class="btn btn-sm btn-primary" href="https://textopia.42web.io/sory/single-blog.php?id=35">Davomini oqing</a> </p>
                 </div>
               </div>
             </article>
