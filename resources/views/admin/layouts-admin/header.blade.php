@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE blade.php>
 <blade.php lang="en">
 
@@ -310,7 +312,7 @@
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
-                                <a href="{{ route('profile.edit') }}" class="dropdown-item">
+                                <a href="{{ route('admin.profile.edit') }}" class="dropdown-item">
     <i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i>
     Profile
 </a>
@@ -329,7 +331,8 @@
                                 <button type="submit" class="dropdown-item" >
                                     <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
                                     Logout                                </button>
-</form>
+                                </form>
+                                <a href="{{route('admin.profile.edit', Auth::user())}}">profile</a>
                             </div>
                         </li>
 

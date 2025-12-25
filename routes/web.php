@@ -47,20 +47,21 @@ Route::prefix("dashboard")->name('admin.')->middleware('auth')->group(function()
     // Route::get('/ads' , function(){ return view('admin.ads');})->name('Reklama')';
     // Route::get('/ads', function() { return view('admin.ads.index');})->name('index');
     // Products CRUD
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::resource('products', ProductsController::class);
     Route::resource('ads', AdsController::class);
 });
 
 
 
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
 
 require __DIR__.'/auth.php';
 
 Route::post('/add-to-cart/{id}',[CartController::class, 'addToCart'])->name('cart.add');
 Route::post('/remove-from-cart/{id}', [CartController::class, 'removeFromCart'])->name('cart.remove');
 
+// Route::prefix('dashboard')->name('adminn.   ')->middlewere('auth')->group(function(){
+//     Route::get('/',[ProfileController::class, 'index'])->name('profilee');
+// });
