@@ -11,10 +11,17 @@ class ProductsController extends Controller
      * Display a listing of the resource.
      */
     public function index(Request $request)
-{  
-      
+{ 
+$fj_product = Product::whereIn('category', ['juices', 'fruit'])
+    ->take(30)
+    ->get();
+
+$j_product = $fj_product->where('category', 'juices')->take(30);
+
     $n_product=Product::inRandomOrder()->take(6)->get();
+
     $most_popullar=Product::orderBy('category','desc')->take(6)->get();
+
     // Best sellers mahsulotlarni olish
     $best_sellers = Product::inRandomOrder()->take(10)->get();
     
@@ -36,7 +43,7 @@ class ProductsController extends Controller
     $products = $query->paginate(5)->withQueryString();
 
     // compact ichiga $best_sellers ni qo'shish shart!
-    return view('admin.tables', compact('products', 'best_sellers','most_popullar', 'n_product'));
+    return view('admin.tables', compact('products', 'best_sellers','most_popullar', 'n_product','fj_product','j_product'));
 }
 
     /**

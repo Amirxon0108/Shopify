@@ -8,6 +8,13 @@ use App\Models\Ads;
 use App\Http\Controllers\CartController;
 
 Route::get('/', function () {
+   // 1. Ham juice, ham fruitlarni bitta massivga olish
+$fj_product = Product::whereIn('category', ['juices', 'fruit'])
+    ->take(30)
+    ->get();
+
+// 2. Faqat 'juices' kategoriyasidagilarni olingan ma'lumot ichidan ajratib olish
+$j_product = $fj_product->where('category', 'juices')->take(30);
     $r_ad=Ads::where('position','reklama')->take(2)->get();
     $most_popullar=Product::orderBy('popularity','desc')->take(12)->get();
     $best_sellers = Product::inRandomOrder()->take(12)->get();
@@ -15,7 +22,7 @@ Route::get('/', function () {
     $products = Product::paginate(30); 
     $ads = Ads::paginate(3);
 
-    return view('index', compact('products', 'ads', 'best_sellers','most_popullar','n_product','r_ad'));
+    return view('index', compact('products', 'ads', 'best_sellers','most_popullar','n_product','r_ad','fj_product','j_product'));
 })->name('HOME');
 
 // Admin panel
