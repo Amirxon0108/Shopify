@@ -78,11 +78,7 @@
                 </a>
                 <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Login Screens:</h6>
-                        <a class="collapse-item" href="{{route('admin.login')}}">Login</a>
-                        <a class="collapse-item" href="{{route('admin.register')}}">Register</a>
-                        <a class="collapse-item" href="{{route('admin.forgot-password')}}">Forgot Password</a>
-                        <div class="collapse-divider"></div>
+                     <div class="collapse-divider"></div>
                         <h6 class="collapse-header">Other Pages:</h6>
                        
                         <a class="collapse-item" href="{{route('admin.blank')}}">Blank Page</a>

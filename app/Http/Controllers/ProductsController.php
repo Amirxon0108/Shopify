@@ -12,7 +12,7 @@ class ProductsController extends Controller
      */
     public function index(Request $request)
 { 
-$fj_product = Product::whereIn('category', ['juices', 'fruit'])
+$fj_product = Product::whereIn('category', ['juices','Vegetable','fruit'])
     ->take(30)
     ->get();
 

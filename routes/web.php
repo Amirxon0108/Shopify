@@ -9,12 +9,12 @@ use App\Http\Controllers\CartController;
 
 Route::get('/', function () {
    // 1. Ham juice, ham fruitlarni bitta massivga olish
-$fj_product = Product::whereIn('category', ['juices', 'fruit'])
+$fj_product = Product::whereIn('category', ['Vegetable','fruit'])
     ->take(30)
     ->get();
 
 // 2. Faqat 'juices' kategoriyasidagilarni olingan ma'lumot ichidan ajratib olish
-$j_product = $fj_product->where('category', 'juices')->take(30);
+$j_product = Product::whereIn('category', ['juices','drink'])->take(30)->get();
     $r_ad=Ads::where('position','reklama')->take(2)->get();
     $most_popullar=Product::orderBy('popularity','desc')->take(12)->get();
     $best_sellers = Product::inRandomOrder()->take(12)->get();
@@ -47,10 +47,9 @@ Route::prefix("dashboard")->name('admin.')->middleware('auth')->group(function()
    Route::get('/', function() { return view('admin.index'); })->name('index');
     Route::get('/charts', function() { return view('admin.charts'); })->name('charts');
     Route::get('/404', function() { return view('admin.404'); })->name('404');
-    Route::get('/login', function() {return view('admin.login');})->name('login');
+   
     Route::get('/blank', function() {return view('admin.blank');})->name('blank');
-    Route::get('/register', function() { return view('admin.register');})->name('register');
-    Route::get('/forgot-password', function() { return view('admin.forgot-password');})->name('forgot-password');
+    Route::get('/tables', function() { return view('admin.tables');})->name('tables');
     // Route::get('/ads' , function(){ return view('admin.ads');})->name('Reklama')';
     // Route::get('/ads', function() { return view('admin.ads.index');})->name('index');
     // Products CRUD
